@@ -243,7 +243,11 @@ def summarize_endpoint(
         if target_task is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
         ensure_task_access(current_user, target_task.owner_id)
-        text_to_summarize = f"{target_task.title}. {target_task.description}".strip()
+        text_to_summarize = (
+            f"{target_task.title}: {target_task.description}".strip()
+            if target_task.description
+            else target_task.title
+        )
 
     if not text_to_summarize.strip():
         raise HTTPException(
