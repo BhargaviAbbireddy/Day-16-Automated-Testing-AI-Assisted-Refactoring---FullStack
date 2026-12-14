@@ -11,7 +11,10 @@ class Settings:
     """Immutable runtime configuration loaded from environment variables."""
 
     app_name: str = "Full-Stack Ticket & Task Portal"
-    secret_key: str = os.getenv("JWT_SECRET_KEY", "dev-only-change-me-in-prod")
+    secret_key: str = os.getenv(
+        "JWT_SECRET_KEY",
+        "dev-only-secret-key-change-in-production-min32b",
+    )
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///./tickets.db")
