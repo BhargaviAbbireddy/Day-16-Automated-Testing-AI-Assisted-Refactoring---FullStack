@@ -264,10 +264,15 @@ document.getElementById("ai-triage-btn").addEventListener("click", async () => {
 document.getElementById("create-ticket-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   clearAlert();
-  const title = document.getElementById("ticket-title").value;
-  const description = document.getElementById("ticket-description").value;
+  const title = document.getElementById("ticket-title").value.trim();
+  const description = document.getElementById("ticket-description").value.trim();
   const category = document.getElementById("ticket-category").value;
   const priority = document.getElementById("ticket-priority").value;
+
+  if (!title) {
+    showAlert("Ticket title cannot be blank or whitespace-only.", "error");
+    return;
+  }
 
   try {
     const created = await apiFetch("/tasks", {

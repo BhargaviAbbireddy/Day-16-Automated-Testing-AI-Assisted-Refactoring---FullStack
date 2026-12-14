@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 PriorityLiteral = Literal["low", "medium", "high"]
 StatusLiteral = Literal["open", "in_progress", "resolved", "closed"]
@@ -39,6 +39,15 @@ class TaskCreate(BaseModel):
     category: CategoryLiteral = "general"
     priority: PriorityLiteral = "medium"
 
+    @field_validator("title")
+    @classmethod
+    def validate_non_blank_title(cls, value: str) -> str:
+        """Strip whitespace and reject blank titles."""
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Title cannot be blank or whitespace-only")
+        return cleaned
+
 
 class TaskUpdate(BaseModel):
     """Payload for partial or full task/ticket updates."""
@@ -48,6 +57,17 @@ class TaskUpdate(BaseModel):
     category: CategoryLiteral | None = None
     priority: PriorityLiteral | None = None
     status: StatusLiteral | None = None
+
+    @field_validator("title")
+    @classmethod
+    def validate_optional_non_blank_title(cls, value: str | None) -> str | None:
+        """Strip whitespace when updating title and reject blank strings."""
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Title cannot be blank or whitespace-only")
+        return cleaned
 
 
 class CommentCreate(BaseModel):

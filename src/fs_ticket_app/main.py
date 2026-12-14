@@ -167,6 +167,11 @@ def update_task(
     if task is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
     ensure_task_access(current_user, task.owner_id)
+    if task.status == "closed":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Closed tickets cannot be modified",
+        )
 
     for field, value in payload.model_dump(exclude_unset=True).items():
         setattr(task, field, value)
