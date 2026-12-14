@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket &amp; Task Support Portal</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Ticket &amp; Task Support Portal</h1>
+        <p class="subtitle">FS08 Automated Testing &amp; Safe Refactoring Workspace</p>
+      </div>
+      <div id="user-session-bar" class="session-bar hidden">
+        <span id="current-user-badge" class="badge badge-role"></span>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <!-- Login View -->
+    <section id="login-section" class="card login-card" aria-labelledby="login-heading">
+      <h2 id="login-heading">Sign in to Portal</h2>
+      <p class="muted">Authenticate with an employee or support agent account.</p>
+
+      <form id="login-form" class="stack">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" required autocomplete="username" placeholder="employee1" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter password" />
+        </div>
+        <div class="row-actions">
+          <button type="submit" id="login-submit-btn" class="btn btn-primary">Sign in</button>
+          <button type="button" id="fill-employee-btn" class="btn btn-ghost">Demo Employee</button>
+          <button type="button" id="fill-agent-btn" class="btn btn-ghost">Demo Agent</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Workspace View -->
+    <section id="app-section" class="hidden" aria-label="Ticket workspace">
+      <div class="stats-grid" aria-label="Ticket summary counts">
+        <div class="stat-card"><span class="stat-label">Total</span><strong id="stat-total">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Open</span><strong id="stat-open">0</strong></div>
+        <div class="stat-card"><span class="stat-label">In Progress</span><strong id="stat-progress">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Closed</span><strong id="stat-closed">0</strong></div>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="card" aria-labelledby="create-heading">
+          <h2 id="create-heading">Create Ticket</h2>
+          <form id="create-ticket-form" class="stack">
+            <div class="field">
+              <label for="ticket-title">Ticket Title</label>
+              <input id="ticket-title" name="title" type="text" maxlength="120" placeholder="e.g. VPN disconnects every 10 minutes" />
+            </div>
+            <div class="field">
+              <label for="ticket-description">Description</label>
+              <textarea id="ticket-description" name="description" rows="3" placeholder="Describe the issue and impact"></textarea>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="ticket-category">Category</label>
+                <select id="ticket-category" name="category">
+                  <option value="general">general</option>
+                  <option value="access">access</option>
+                  <option value="hardware">hardware</option>
+                  <option value="software">software</option>
+                  <option value="network">network</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ticket-priority">Priority</label>
+                <select id="ticket-priority" name="priority">
+                  <option value="low">low</option>
+                  <option value="medium" selected>medium</option>
+                  <option value="high">high</option>
+                </select>
+              </div>
+            </div>
+            <div id="triage-preview" class="triage-box hidden" aria-live="polite"></div>
+            <div class="row-actions">
+              <button type="button" id="ai-triage-btn" class="btn btn-secondary">AI Suggest Triage</button>
+              <button type="submit" id="create-ticket-btn" class="btn btn-primary">Create Ticket</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="list-heading">
+          <div class="list-header">
+            <h2 id="list-heading">Tickets</h2>
+            <div class="filter-controls">
+              <label for="filter-status" class="sr-only">Filter by status</label>
+              <select id="filter-status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="open">open</option>
+                <option value="in_progress">in_progress</option>
+                <option value="resolved">resolved</option>
+                <option value="closed">closed</option>
+              </select>
+              <label for="filter-priority" class="sr-only">Filter by priority</label>
+              <select id="filter-priority" aria-label="Filter by priority">
+                <option value="">All priorities</option>
+                <option value="low">low</option>
+                <option value="medium">medium</option>
+                <option value="high">high</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="loading-indicator" class="muted hidden">Loading tickets...</div>
+          <div id="empty-state" class="empty-state hidden">No tickets match the current view.</div>
+          <ul id="ticket-list" class="ticket-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

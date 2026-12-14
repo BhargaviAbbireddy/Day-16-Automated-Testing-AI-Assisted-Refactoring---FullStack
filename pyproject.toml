@@ -1,0 +1,47 @@
+[project]
+name = "fs-ticket-app"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "bhargavi abbireddy", email = "nbhargaviabbireddy@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.0",
+    "pydantic>=2.14.4",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
+    "sqlalchemy>=2.1.9",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+fs-ticket-app = "fs_ticket_app:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "playwright==1.65.2",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-html>=4.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "e2e"]
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src/fs_ticket_app"]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
